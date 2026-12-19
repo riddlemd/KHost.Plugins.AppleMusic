@@ -1,0 +1,18 @@
+{
+  "$schema": "https://raw.githubusercontent.com/riddlemd/KHost/main/src/KHost.Abstractions/Models/Plugins/manifest.schema.json",
+  "id": "642da10e-161b-4eb4-a987-f6e6f94cc3c3",
+  "name": "Apple Music Break Music",
+  "version": "1.0.0",
+  "author": "Michael Riddle",
+  "repository": "https://github.com/riddlemd/KHost.Plugins.AppleMusic",
+  "license": "MIT",
+  "support": "https://github.com/riddlemd/KHost.Plugins.AppleMusic/issues",
+  "description": "Plays break music through the Music app on this Mac.",
+  "icon": "music-note-list",
+  "entryAssembly": "KHost.Plugins.AppleMusic.dll",
+  "settings": [
+    { "key": "playlistName", "type": "string", "section": "Break music", "label": "Playlist", "optional": true, "description": "The name of a playlist in your Music library. Blank resumes whatever Music has loaded." },
+    { "key": "shuffle", "type": "bool", "section": "Break music", "label": "Shuffle the playlist", "default": true },
+    { "key": "launchIfNotRunning", "type": "bool", "section": "Break music", "label": "Open Music if it is not already running", "default": true }
+  ]
+}

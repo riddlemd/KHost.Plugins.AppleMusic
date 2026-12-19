@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/KHost.Plugins.AppleMusic/KHost.Plugins.AppleMusic.csproj" />
+  </Folder>
+
+  <Folder Name="/tests/">
+    <Project Path="tests/KHost.Plugins.AppleMusic.Tests/KHost.Plugins.AppleMusic.Tests.csproj" />
+  </Folder>
+</Solution>
