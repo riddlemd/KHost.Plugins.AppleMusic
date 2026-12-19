@@ -99,15 +99,18 @@ public class MusicScriptsTests
         var ramp = string.Join("\n", fade[start..end].Split('\n').Select(l => l.Trim()))
             .Replace("set sound volume to", "set fakeLevel to", StringComparison.Ordinal)
             .Replace("startLevel", "40", StringComparison.Ordinal);
-        var script = "use framework \"Foundation\"\nuse scripting additions\n" + ramp + "\nreturn fakeLevel";
+        var script = "use framework \"Foundation\"\nuse scripting additions\n"
+            + "set testStart to ((current application's NSDate's timeIntervalSinceReferenceDate()) as real)\n" + ramp + "\n"
+            + "return (fakeLevel as text) & tab & ((round ((((current application's NSDate's timeIntervalSinceReferenceDate()) as real) - testStart) * 1000)) as text)";
 
-        var watch = Stopwatch.StartNew();
+        // Timed inside the script: osascript's start-up (several tenths of a second on a busy
+        // machine) is not the fade's, and counting it made this test fail at random.
         var result = await ProcessRunner.RunAsync("osascript", ["-e", script]);
-        watch.Stop();
 
         Assert.True(result.Succeeded, result.Message);
-        Assert.InRange(watch.Elapsed.TotalSeconds, 0.9, 1.6);
-        Assert.InRange(int.Parse(result.StandardOutput.Trim()), 0, 3);
+        var parts = result.StandardOutput.Trim().Split('\t');
+        Assert.InRange(int.Parse(parts[0]), 0, 3);
+        Assert.InRange(int.Parse(parts[1]), 950, 1300);
     }
 
     [Fact]
